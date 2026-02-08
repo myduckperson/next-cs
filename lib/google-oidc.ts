@@ -29,7 +29,7 @@ export async function getGoogleOidcConfig(): Promise<client.Configuration | null
     },
     client.ClientSecretPost(clientSecret)
   );
-  client.useIdTokenResponseType(cachedConfig);
+  // Use authorization code flow only (response_type=code). PKCE is allowed; id_token comes from token endpoint.
   return cachedConfig;
 }
 
