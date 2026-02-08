@@ -17,13 +17,13 @@ export default function Header(){
         </div>
         <nav className="">
             <ButtonGroup>
-                <Link href={""} className={"text-lg p-button p-button-lg " + style.navLinkFirst}  >
+                <Link href="/services" className={"text-lg p-button p-button-lg " + style.navLinkFirst}  >
                     Services
                 </Link>
-                <Link href={""} className={"text-lg p-button p-button-lg " + style.navLinkSecond}  >
+                <Link href="/countries" className={"text-lg p-button p-button-lg " + style.navLinkSecond}  >
                     Countries
                 </Link>
-                <Link href={""} className={"text-lg p-button p-button-lg " + style.navLinkThird}  >
+                <Link href="/about" className={"text-lg p-button p-button-lg " + style.navLinkThird}  >
                     About
                 </Link>
 
