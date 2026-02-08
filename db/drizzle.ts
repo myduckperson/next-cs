@@ -1,8 +1,6 @@
-import { drizzle } from 'drizzle-orm/postgres-js';
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+import * as schema from "./schema";
 
-const db = drizzle(process.env.DATABASE_URL as string);
-
-// const result = await db.execute('select 1');
-
-export async function hehe(){
-}
+const client = postgres(process.env.DATABASE_URL!);
+export const db = drizzle(client, { schema });
