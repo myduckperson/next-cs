@@ -32,7 +32,12 @@ export default function Header({ user }: { user: JWTPayload | null }) {
       <div className={"w-1/8 " + style.login}>
         {user ? (
           <span className="flex items-center gap-3">
-            <span className="text-lg font-medium text-[var(--night)]">{user.name}</span>
+            <Link
+              href="/profile"
+              className={"text-lg p-button p-button-outlined " + style.navLinkFirst}
+            >
+              {user.name}
+            </Link>
             <HeaderLogout />
           </span>
         ) : (
