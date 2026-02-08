@@ -1,0 +1,47 @@
+.header{
+    background-color: var(--beige);
+    box-shadow: inset 0px -0px 0px 0 var(--beige), inset 0 -10px 10px 0px var(--inbetween);
+    height: 120px;
+    position: sticky;
+    top: -20px;
+    width: 100%;
+}
+.loginImg{
+    width: 30px;
+    aspect-ratio: 1;
+    height: fit-content;
+    margin-left: 15px;
+}
+.loginLink{
+    color: var(--night) !important;
+    /* background-color: var(--orange); */
+    /* border-color: var(--orange); */
+}
+
+.navLinkFirst{
+    background-color: var(--blue);
+    border-color: var(--blue);
+    color: var(--nigth);
+    &:hover{
+        background-color: var(--hoverBlue);
+        border-color: var(--hoverBlue);
+    }
+}
+.navLinkSecond{
+    background-color: var(--night);
+    border-color: var(--night);
+    color: var(--inbetween);
+    &:hover{
+        background-color: var(--hoverNight);
+        border-color: var(--hoverNight);
+    }
+}
+.navLinkThird{
+    background-color: var(--orange);
+    border-color: var(--orange);
+    color: var(--nigth);
+    &:hover{
+        background-color: var(--hoverOrange);
+        border-color: var(--hoverOrange);
+    }
+}
