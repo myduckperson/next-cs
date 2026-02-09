@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./Header";
+import { LangSwitcher } from "./LangSwitcher";
 import { getAuthCookieName, verifyToken } from "@/lib/auth";
 
 
@@ -44,6 +45,7 @@ export default async function RootLayout({
       >
         <Header user={user} />
         {children}
+        <LangSwitcher />
       </body>
     </html>
   );

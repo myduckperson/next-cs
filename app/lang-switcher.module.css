@@ -1,0 +1,40 @@
+.wrapper {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: flex;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(12, 15, 10, 0.15);
+  border: 2px solid var(--night);
+}
+
+.btn {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  background-color: var(--beige);
+  color: var(--night);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn:hover {
+  background-color: var(--night);
+  color: var(--beige);
+}
+
+.btn:first-child {
+  border-right: 1px solid var(--night);
+}
+
+.btn[aria-pressed="true"] {
+  background-color: var(--orange);
+  color: var(--night);
+}
+
+.btn[aria-pressed="true"]:hover {
+  background-color: var(--hoverOrange);
+}
