@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import * as client from "openid-client";
-import { getGoogleOidcConfig, getStateCookieName } from "@/lib/google-oidc";
+import { getGoogleOidcConfig, getRedirectUri, getStateCookieName } from "@/lib/google-oidc";
 import { db } from "@/db/drizzle";
 import { users } from "@/db/schema";
 import { signToken, getAuthCookieName } from "@/lib/auth";
@@ -28,12 +28,29 @@ export async function GET(request: Request) {
   }
   let tokens: Awaited<ReturnType<typeof client.authorizationCodeGrant>>;
   try {
-    tokens = await client.authorizationCodeGrant(config, request, {
-      expectedState: stateCookie,
-      pkceCodeVerifier: codeVerifier,
+    const redirectUri = getRedirectUri();
+    console.info("Google OIDC exchange params:", {
+      redirectUri,
+      stateParam,
+      stateCookiePresent: Boolean(stateCookie),
+      codeVerifierLength: codeVerifier?.length ?? 0,
+      url: request.url,
     });
+    tokens = await client.authorizationCodeGrant(
+      config,
+      request,
+      {
+        expectedState: stateCookie,
+        pkceCodeVerifier: codeVerifier,
+      },
+      { redirect_uri: redirectUri }
+    );
   } catch (e) {
+    const err = e as { cause?: unknown };
     console.error("Google OIDC token exchange failed:", e);
+    if (err.cause) {
+      console.error("Google OIDC token exchange cause:", err.cause);
+    }
     return NextResponse.redirect(new URL("/login?error=token_exchange_failed", request.url), 302);
   }
   const claims = tokens.claims();

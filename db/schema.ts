@@ -7,5 +7,6 @@ export const users = pgTable("users", {
   name: varchar({ length: 255 }).notNull(),
   password: varchar({ length: 255 }),
   googleId: varchar({ length: 255 }).unique(),
+  locale: varchar({ length: 10 }).default("en"),
   createdAt: timestamp("created_at").defaultNow(),
 });

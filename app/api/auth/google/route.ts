@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import * as client from "openid-client";
 import {
   getGoogleOidcConfig,
+  getRedirectUri,
   getStateCookieName,
   getStateMaxAge,
 } from "@/lib/google-oidc";
@@ -16,9 +17,7 @@ export async function GET() {
   const state = client.randomState();
   const codeVerifier = client.randomPKCECodeVerifier();
   const codeChallenge = await client.calculatePKCECodeChallenge(codeVerifier);
-  const redirectUri = process.env.NEXT_PUBLIC_APP_URL
-    ? `${process.env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "")}/api/auth/google/callback`
-    : "http://localhost:3000/api/auth/google/callback";
+  const redirectUri = getRedirectUri();
   const authUrl = client.buildAuthorizationUrl(config, {
     redirect_uri: redirectUri,
     scope: "openid email profile",
