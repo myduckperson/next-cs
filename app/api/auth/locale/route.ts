@@ -40,7 +40,7 @@ export async function PATCH(request: Request) {
   await db.update(users).set({ locale }).where(eq(users.id, userId));
   const res = NextResponse.json({ locale });
   res.cookies.set(LOCALE_COOKIE, locale, {
-    httpOnly: true,
+    httpOnly: false,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: MAX_AGE,

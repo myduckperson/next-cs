@@ -47,7 +47,7 @@ export default async function RootLayout({
       >
         <Header user={user} />
         {children}
-        <LangSwitcher />
+        <LangSwitcher initialLocale={locale} />
       </body>
     </html>
   );

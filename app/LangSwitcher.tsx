@@ -16,14 +16,15 @@ function getLocaleFromCookie(): "en" | "ua" {
   return value === "ua" ? "ua" : "en";
 }
 
-export function LangSwitcher() {
-  const [locale, setLocale] = useState<"en" | "ua">("en");
+export function LangSwitcher({ initialLocale }: { initialLocale: "en" | "ua" }) {
+  const [locale, setLocale] = useState<"en" | "ua">(initialLocale);
   const messages = locale === "ua" ? ua : en;
   const t = useMemo(() => createT(messages), [messages]);
 
   useEffect(() => {
-    setLocale(getLocaleFromCookie());
-  }, []);
+    const fromCookie = getLocaleFromCookie();
+    setLocale(fromCookie ?? initialLocale);
+  }, [initialLocale]);
 
   async function updateLocale(nextLocale: "en" | "ua") {
     if (nextLocale === locale) return;
