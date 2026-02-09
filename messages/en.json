@@ -1,0 +1,132 @@
+{
+  "common": {
+    "backToHome": "← Back to home",
+    "services": "Services",
+    "countries": "Countries",
+    "about": "About",
+    "logIn": "Log in",
+    "register": "Register",
+    "logOut": "Log out",
+    "profile": "Profile",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "logoAlt": "logo"
+  },
+  "lang": {
+    "switchLabel": "Switch language",
+    "en": "English",
+    "ua": "Українська"
+  },
+  "metadata": {
+    "title": "Travel Agency",
+    "description": "Plan your next adventure with us."
+  },
+  "home": {
+    "hero": {
+      "title": "Your next adventure starts here",
+      "subtitle": "We plan trips that fit you—weekend getaways, family holidays, or once-in-a-lifetime journeys. No cookie-cutter itineraries.",
+      "ctaLogin": "Log in",
+      "ctaLearnMore": "Learn more"
+    },
+    "whyUs": {
+      "title": "Why book with us",
+      "p1": "We're a travel agency that cares about the trip you actually want. Guided tours, tailor-made itineraries, or just flights and hotels—we keep it clear, honest, and hassle-free.",
+      "p2": "Use the menu above to explore our services, destinations, and how to get in touch. Ready to plan? Log in or reach out and we'll take it from there."
+    },
+    "explore": {
+      "title": "Explore",
+      "services": "Services",
+      "countries": "Countries",
+      "about": "About",
+      "logIn": "Log in"
+    }
+  },
+  "about": {
+    "title": "About us",
+    "subtitle": "Passionate about travel, dedicated to you.",
+    "p1": "We're a travel agency built by people who love to explore. For years we've been sending travellers to every corner of the globe—and we still get excited every time we plan a new trip.",
+    "p2": "We focus on clear advice, honest recommendations, and support before, during, and after your journey. No hidden fees, no pressure—just great destinations and smooth bookings. Your adventure is our job."
+  },
+  "countries": {
+    "title": "Countries & regions",
+    "subtitle": "Where we can take you.",
+    "intro": "We organise trips across the globe. Whether you're set on a country or still dreaming, we can suggest destinations and build an itinerary that fits your time and budget.",
+    "regions": {
+      "europe": "Europe",
+      "europeDesc": "City breaks, coastal escapes, and cultural tours across the continent.",
+      "asia": "Asia",
+      "asiaDesc": "From temples and street food to beaches and megacities.",
+      "americas": "Americas",
+      "americasDesc": "North to south—national parks, cities, and coastlines.",
+      "africa": "Africa",
+      "africaDesc": "Safaris, culture, and adventure in iconic destinations.",
+      "oceania": "Oceania",
+      "oceaniaDesc": "Islands, reefs, and wide-open landscapes."
+    }
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "How we help you see the world.",
+    "guidedTours": {
+      "title": "Guided tours",
+      "description": "Join small groups and expert guides on curated itineraries. From cultural tours and wildlife safaris to food and wine trails, we handle the details so you can enjoy the trip."
+    },
+    "tailorMade": {
+      "title": "Tailor-made trips",
+      "description": "Tell us your wishes and we'll design a holiday just for you: flights, hotels, activities, and local experiences, all in one package."
+    },
+    "flightsStays": {
+      "title": "Flights & stays",
+      "description": "Need only a flight or accommodation? We book competitive rates and can bundle them with transfers and travel insurance for peace of mind."
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Log in",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Log in",
+      "signingIn": "Signing in…",
+      "noAccount": "No account?",
+      "registerLink": "Register"
+    },
+    "register": {
+      "title": "Create account",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "passwordLabel": "Password",
+      "submit": "Register",
+      "creating": "Creating account…",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Log in"
+    },
+    "google": {
+      "signIn": "Sign in with Google",
+      "signInUa": "Увійти через Google",
+      "or": "— or —",
+      "orUa": "— або —"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Your account details.",
+    "nameLabel": "Name",
+    "emailLabel": "Email"
+  },
+  "globalError": {
+    "title": "Something went wrong",
+    "message": "An error has been reported."
+  },
+  "errors": {
+    "loginFailed": "Login failed",
+    "somethingWrong": "Something went wrong",
+    "invalidSession": "Invalid session. Try again.",
+    "signInError": "Sign-in error: {error}",
+    "registrationFailed": "Registration failed",
+    "emailRequired": "Email and password are required",
+    "invalidCredentials": "Invalid email or password",
+    "emailAlreadyRegistered": "Email already registered",
+    "failedToCreateUser": "Failed to create user"
+  }
+}
