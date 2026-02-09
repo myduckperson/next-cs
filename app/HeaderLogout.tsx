@@ -2,7 +2,7 @@
 
 import style from "./header.module.css";
 
-export function HeaderLogout() {
+export function HeaderLogout({ label }: { label: string }) {
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
     window.location.href = "/";
@@ -13,7 +13,7 @@ export function HeaderLogout() {
       onClick={logout}
       className={style.authBtn + " " + style.authBtnLogout}
     >
-      Log out
+      {label}
     </button>
   );
 }

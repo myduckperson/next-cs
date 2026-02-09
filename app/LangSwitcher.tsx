@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import style from "./lang-switcher.module.css";
+import en from "./en.json";
+import ua from "./ua.json";
+import { createT } from "@/lib/i18n-shared";
 
 const LOCALE_COOKIE = "NEXT_LOCALE";
 const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
@@ -15,6 +18,8 @@ function getLocaleFromCookie(): "en" | "ua" {
 
 export function LangSwitcher() {
   const [locale, setLocale] = useState<"en" | "ua">("en");
+  const messages = locale === "ua" ? ua : en;
+  const t = useMemo(() => createT(messages), [messages]);
 
   useEffect(() => {
     setLocale(getLocaleFromCookie());
@@ -30,21 +35,23 @@ export function LangSwitcher() {
     });
     if (res.ok) {
       setLocale(nextLocale);
+      window.location.reload();
       return;
     }
     if (res.status === 401) {
       document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; SameSite=Lax`;
       setLocale(nextLocale);
+      window.location.reload();
     }
   }
 
   return (
-    <div className={style.wrapper} aria-label="Switch language">
+    <div className={style.wrapper} aria-label={t("lang.switchLabel")}>
       <button
         type="button"
         className={style.btn}
         aria-pressed={locale === "en"}
-        aria-label="English"
+        aria-label={t("lang.en")}
         onClick={() => updateLocale("en")}
       >
         EN
@@ -53,7 +60,7 @@ export function LangSwitcher() {
         type="button"
         className={style.btn}
         aria-pressed={locale === "ua"}
-        aria-label="Українська"
+        aria-label={t("lang.ua")}
         onClick={() => updateLocale("ua")}
       >
         UA

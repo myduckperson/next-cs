@@ -1,20 +1,36 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import en from "../en.json";
+import ua from "../ua.json";
+import { createT } from "@/lib/i18n-shared";
+
+function getLocaleFromCookie(): "en" | "ua" {
+  if (typeof document === "undefined") return "en";
+  const match = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=([^;]+)/);
+  const value = match?.[1]?.toLowerCase();
+  return value === "ua" ? "ua" : "en";
+}
 
 export default function LoginPage() {
+  const [locale, setLocale] = useState<"en" | "ua">("en");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleEnabled, setGoogleEnabled] = useState(false);
+  const messages = locale === "ua" ? ua : en;
+  const t = useMemo(() => createT(messages), [messages]);
 
   useEffect(() => {
     fetch("/api/auth/google/config")
       .then((r) => r.json())
       .then((data) => setGoogleEnabled(data.enabled === true))
       .catch(() => {});
+  }, []);
+  useEffect(() => {
+    setLocale(getLocaleFromCookie());
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -30,23 +46,29 @@ export default function LoginPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error ?? "Login failed");
+        setError(data.error ?? t("errors.loginFailed"));
         return;
       }
       window.location.href = "/";
     } catch {
-      setError("Something went wrong");
+      setError(t("errors.somethingWrong"));
     } finally {
       setLoading(false);
     }
   }
 
-  const urlError = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("error") : null;
-  const displayError = error || (urlError === "invalid_state" && "Invalid session. Try again.") || (urlError && urlError !== "invalid_state" && `Sign-in error: ${urlError}`);
+  const urlError =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("error")
+      : null;
+  const displayError =
+    error ||
+    (urlError === "invalid_state" && t("errors.invalidSession")) ||
+    (urlError && urlError !== "invalid_state" && t("errors.signInError", { error: urlError }));
 
   return (
     <div className="max-w-md mx-auto mt-16 p-6 rounded-xl shadow-lg bg-[var(--beige)]">
-      <h1 className="text-2xl font-semibold mb-6 text-[var(--night)]">Log in</h1>
+      <h1 className="text-2xl font-semibold mb-6 text-[var(--night)]">{t("auth.login.title")}</h1>
       {googleEnabled && (
         <div className="mb-6">
           <a
@@ -59,15 +81,15 @@ export default function LoginPage() {
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
               <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
             </svg>
-            Увійти через Google
+            {t("auth.google.signIn")}
           </a>
-          <p className="text-center text-sm text-[var(--night)]/70 mt-3">— або —</p>
+          <p className="text-center text-sm text-[var(--night)]/70 mt-3">{t("auth.google.or")}</p>
         </div>
       )}
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div>
           <label htmlFor="email" className="block text-sm font-medium text-[var(--night)] mb-1">
-            Email
+            {t("auth.login.emailLabel")}
           </label>
           <input
             id="email"
@@ -80,7 +102,7 @@ export default function LoginPage() {
         </div>
         <div>
           <label htmlFor="password" className="block text-sm font-medium text-[var(--night)] mb-1">
-            Password
+            {t("auth.login.passwordLabel")}
           </label>
           <input
             id="password"
@@ -97,13 +119,13 @@ export default function LoginPage() {
           disabled={loading}
           className="w-full py-2.5 px-4 rounded-lg font-medium border-2 border-[var(--orange)] bg-[var(--orange)] text-[var(--night)] hover:bg-[var(--hoverOrange)] hover:border-[var(--hoverOrange)] disabled:opacity-50 transition-colors"
         >
-          {loading ? "Signing in…" : "Log in"}
+          {loading ? t("auth.login.signingIn") : t("auth.login.submit")}
         </button>
       </form>
       <p className="mt-4 text-sm text-[var(--night)]">
-        No account?{" "}
+        {t("auth.login.noAccount")}{" "}
         <Link href="/register" className="underline text-[var(--blue)]">
-          Register
+          {t("auth.login.registerLink")}
         </Link>
       </p>
     </div>

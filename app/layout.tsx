@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "./Header";
 import { LangSwitcher } from "./LangSwitcher";
 import { getAuthCookieName, verifyToken } from "@/lib/auth";
+import { getI18n } from "@/lib/i18n";
 
 
 import 'primereact/resources/themes/saga-blue/theme.css';
@@ -37,9 +38,10 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const token = cookieStore.get(getAuthCookieName())?.value;
   const user = token ? await verifyToken(token) : null;
+  const { locale } = await getI18n();
 
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
