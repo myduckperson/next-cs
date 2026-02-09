@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n";
+import { getCurrentUser } from "@/lib/auth-server";
+import { CommentsSection } from "../CommentsSection";
 
 export default async function CountriesPage() {
   const { t } = await getI18n();
+  const user = await getCurrentUser();
+  const currentUserId = user?.sub ? Number(user.sub) : null;
   const regions = [
     { name: t("countries.regions.europe"), description: t("countries.regions.europeDesc") },
     { name: t("countries.regions.asia"), description: t("countries.regions.asiaDesc") },
@@ -40,6 +44,8 @@ export default async function CountriesPage() {
           ))}
         </ul>
       </article>
+
+      <CommentsSection page="countries" isLoggedIn={!!user} currentUserId={currentUserId} />
     </div>
   );
 }

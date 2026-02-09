@@ -118,6 +118,24 @@
       "title": "Something went wrong",
       "message": "An error has been reported."
     },
+    "comments": {
+      "title": "Comments",
+      "placeholder": "Share your thoughts...",
+      "submit": "Post comment",
+      "submitting": "Posting…",
+      "edit": "Edit",
+      "delete": "Delete",
+      "save": "Save",
+      "cancel": "Cancel",
+      "loginPrompt": "Log in to add a comment.",
+      "loading": "Loading comments...",
+      "empty": "No comments yet.",
+      "anonymous": "Anonymous",
+      "loadError": "Failed to load comments",
+      "submitError": "Failed to submit comment",
+      "updateError": "Failed to update comment",
+      "deleteError": "Failed to delete comment"
+    },
     "errors": {
       "loginFailed": "Login failed",
       "somethingWrong": "Something went wrong",
