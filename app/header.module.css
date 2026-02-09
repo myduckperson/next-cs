@@ -6,16 +6,46 @@
     top: -20px;
     width: 100%;
 }
-.loginImg{
-    width: 30px;
-    aspect-ratio: 1;
-    height: fit-content;
-    margin-left: 15px;
+.authBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    border: 2px solid transparent;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    text-decoration: none;
+    cursor: pointer;
 }
-.loginLink{
-    color: var(--night) !important;
-    /* background-color: var(--orange); */
-    /* border-color: var(--orange); */
+.authBtnPrimary {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    color: var(--night);
+}
+.authBtnPrimary:hover {
+    background-color: var(--hoverOrange);
+    border-color: var(--hoverOrange);
+}
+.authBtnSecondary {
+    background-color: transparent;
+    border-color: var(--night);
+    color: var(--night);
+}
+.authBtnSecondary:hover {
+    background-color: var(--night);
+    color: var(--beige);
+}
+.authBtnLogout {
+    background-color: transparent;
+    border-color: var(--orange);
+    color: var(--orange);
+}
+.authBtnLogout:hover {
+    background-color: var(--orange);
+    color: var(--night);
 }
 
 .navLinkFirst{

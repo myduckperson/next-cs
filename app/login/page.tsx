@@ -1,9 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import loginImg from "../images/login.png";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -97,9 +95,8 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center justify-center gap-2 py-2 px-4 rounded font-medium bg-[var(--orange)] text-[var(--night)] hover:bg-[var(--hoverOrange)] disabled:opacity-50"
+          className="w-full py-2.5 px-4 rounded-lg font-medium border-2 border-[var(--orange)] bg-[var(--orange)] text-[var(--night)] hover:bg-[var(--hoverOrange)] hover:border-[var(--hoverOrange)] disabled:opacity-50 transition-colors"
         >
-          <Image src={loginImg} alt="" className="w-6 h-6" />
           {loading ? "Signing in…" : "Log in"}
         </button>
       </form>

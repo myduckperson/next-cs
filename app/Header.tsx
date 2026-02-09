@@ -1,7 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import login from "./images/login.png";
-import register from "./images/add.png";
 import style from "./header.module.css";
 import { ButtonGroup } from "primereact/buttongroup";
 import { HeaderLogout } from "./HeaderLogout";
@@ -29,32 +27,21 @@ export default function Header({ user }: { user: JWTPayload | null }) {
         </ButtonGroup>
       </nav>
 
-      <div className={"w-1/8 " + style.login}>
+      <div className="flex items-center gap-3">
         {user ? (
-          <span className="flex items-center gap-3">
-            <Link
-              href="/profile"
-              className={"text-lg p-button p-button-outlined " + style.navLinkFirst}
-            >
+          <>
+            <Link href="/profile" className={style.authBtn + " " + style.authBtnSecondary}>
               {user.name}
             </Link>
             <HeaderLogout />
-          </span>
+          </>
         ) : (
           <>
-            <Link
-              href="/register"
-              className={"flex justify-between text-lg p-button p-button-outlined mr-2 " + style.loginLink}
-            >
+            <Link href="/register" className={style.authBtn + " " + style.authBtnSecondary}>
               Register
-              <Image className={style.loginImg} src={register} alt="register" />
             </Link>
-            <Link
-              href="/login"
-              className={"flex justify-between text-lg p-button p-button-warning " + style.loginLink}
-            >
-              Login
-              <Image className={style.loginImg} src={login} alt="login" />
+            <Link href="/login" className={style.authBtn + " " + style.authBtnPrimary}>
+              Log in
             </Link>
           </>
         )}

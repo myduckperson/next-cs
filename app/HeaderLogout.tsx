@@ -1,5 +1,7 @@
 "use client";
 
+import style from "./header.module.css";
+
 export function HeaderLogout() {
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
@@ -9,9 +11,9 @@ export function HeaderLogout() {
     <button
       type="button"
       onClick={logout}
-      className="text-lg p-button p-button-outlined p-button-warning"
+      className={style.authBtn + " " + style.authBtnLogout}
     >
-      Logout
+      Log out
     </button>
   );
 }
